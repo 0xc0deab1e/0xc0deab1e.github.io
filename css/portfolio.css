@@ -142,7 +142,8 @@ section {
     font-weight: 600;
 }
 
-#skills > h1 {
+#skills > h1,
+.portfolio-cards > h2 {
     text-transform: uppercase;
     color: var(--muted);
     font-size: 12px;
@@ -150,7 +151,8 @@ section {
     letter-spacing: 0.14em;
 }
 
-#skills .skills-grid {
+#skills .skills-grid,
+.portfolio-cards .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
     gap: 14px;
@@ -631,5 +633,33 @@ html, #career, .main-nav {
 @media (max-width:920px) {
     #scroll-bookmarks {
         display: none;
+    }
+}
+
+.portfolio-cards .skill-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.portfolio-cards .skill-card p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media (max-width: 520px) {
+    #about-me > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #about-me > div > div > p:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html, #career, .main-nav {
+        scroll-behavior: auto;
     }
 }

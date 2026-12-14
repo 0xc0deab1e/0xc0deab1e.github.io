@@ -1,4 +1,4 @@
-<html lang="en" style="--blazor-load-percentage: 100%; --blazor-load-percentage-text: &quot;100%&quot;;">
+<html lang="ko">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -159,6 +159,8 @@
             <button class="bookmark" data-target="about-me" aria-label="About"></button>
             <button class="bookmark" data-target="skills" aria-label="Skills"></button>
             <button class="bookmark" data-target="career" aria-label="Career"></button>
+            <button class="bookmark" data-target="projects" aria-label="Projects"></button>
+            <button class="bookmark" data-target="certifications" aria-label="Certifications"></button>
         </div><!--!-->
         <!--!--><header class="site-header" role="banner" aria-label="Primary">
             <div class="header-inner">
@@ -168,6 +170,8 @@
                     <!--!--><a href="/#introduce" class="nav-link">Introduce</a><!--!-->
                     <!--!--><a href="/#skills" class="nav-link">Skills</a><!--!-->
                     <!--!--><a href="/#career" class="nav-link">Career</a>
+                    <a href="/#projects" class="nav-link">Projects</a>
+                    <a href="/#certifications" class="nav-link">Certifications</a>
                 </nav>
             </div>
         </header><!--!-->
@@ -235,6 +239,8 @@
                             <span class="skill-item">Entity Framework Core</span>
                             <span class="skill-item">Node.js</span>
                             <span class="skill-item">React.js</span>
+                            <span class="skill-item">Spring</span>
+                            <span class="skill-item">MyBatis</span>
                         </div>
                     </div>
 
@@ -258,6 +264,9 @@
                             <span class="skill-item">Grafana</span>
                             <span class="skill-item">Kubernetes</span>
                             <span class="skill-item">Git</span>
+                            <span class="skill-item">GitLab CI/CD</span>
+                            <span class="skill-item">Linux</span>
+                            <span class="skill-item">Nginx</span>
                         </div>
                     </div>
                 </div>
@@ -269,13 +278,17 @@
                     <div class="timeline">
                         <!--!--><p>Employment</p>
                         <div class="timeline-item">
-                            <!--!--><p>2025.12 - now</p>
+                            <!--!--><p><time datetime="2025-12">2025.12</time> ~ 현재</p>
                             <p><externallink href="https://www.hnworks.com/"><!--!-->에이치앤웍스</externallink></p><!--!-->
                             <!--!--><p></p>
                             <!--!--><span class="role">웹 풀스택 개발자</span>
                             <!--!--><ul>
-                                <li>사내 표준 프레임워크 모듈 개발 및 고도화</li>
-                                <li>외부 프로젝트 가이드라인에 따른 표준 준수 화면 개발, 비즈니스 로직 구현</li>
+                                <li>Java/Spring 기반 기업용 웹 애플리케이션 개발 및 운영</li>
+                                <li>사내 표준 프레임워크의 조직별 권한 관리 및 전자결재 기능 개발</li>
+                                <li>차량 개발정보 및 사고 관리 시스템의 비즈니스 로직과 통계 조회 기능 개발</li>
+                                <li>인증·세션 관리 로직 개선 및 애플리케이션 보안 취약점 대응</li>
+                                <li>수동 배포 방식의 GitLab Runner 기반 CI/CD 전환 및 운영 환경 적용</li>
+                                <li>Linux/Nginx 기반 운영 환경의 애플리케이션 장애 분석 및 대응</li>
                             </ul>
                         </div><!--!-->
                         <div class="timeline-item">
@@ -333,17 +346,38 @@
                     </div>
                 </div>
             </section>
+
+            <section id="projects" class="portfolio-cards" aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Projects</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <h3><a href="https://github.com/0xc0deab1e/BattleLab">BattleLab</a></h3>
+                        <p>아우터플레인 전투를 시뮬레이션하고 캐릭터·장비 구성과 행동 전략을 비교하는 도구입니다.</p>
+                    </article>
+                    <article class="skill-card">
+                        <h3><a href="https://github.com/0xc0deab1e/CodexMetrics">CodexMetrics</a></h3>
+                        <p>Codex의 로컬 세션 로그를 읽어 토큰 사용량, 도구 호출, 대기 및 검증 등 작업 패턴을 분석합니다.</p>
+                    </article>
+                    <article class="skill-card">
+                        <h3><a href="https://0xc0deab1e.github.io/RoadmapViewer/">RoadmapViewer</a></h3>
+                        <p>공개 GitHub Issues를 바탕으로 프로젝트 목표, 작업 선후 관계와 착수 조건을 시각화하는 읽기 전용 로드맵입니다.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="certifications" class="portfolio-cards" aria-labelledby="certifications-heading">
+                <h2 id="certifications-heading">Certifications</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <h3>정보처리기사</h3>
+                        <p><time datetime="2020-08">2020-08</time> 취득</p>
+                    </article>
+                </div>
+            </section>
         </div><!--!-->
+    </div>
 
-        <script src="js/scrollBookmarks.js" b-nz0rfis4md=""></script>
-
-    <script src="_framework/blazor.webassembly.js"></script>
-
-    <!-- Visual Studio Browser Link -->
-    <script type="text/javascript" src="/_vs/browserLink" async="async" id="__browserLink_initializationData" data-requestid="dd15217653314333aaeb364e04ce2d90" data-requestmappingfromserver="false" data-connecturl="http://localhost:51468/b2f49685230c47eebaea957c75c0422f/browserLink"></script>
-    <!-- End Browser Link -->
-    <script src="/_framework/aspnetcore-browser-refresh.js"></script>
-
+    <script src="js/scrollBookmarks.js" b-nz0rfis4md=""></script>
 
 </body>
 </html>
