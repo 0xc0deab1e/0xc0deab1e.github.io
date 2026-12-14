@@ -1,58 +1,52 @@
-(function () {
-    const bookmarks = document.querySelectorAll('#scroll-bookmarks .bookmark');
-    const sections = Array.from(bookmarks).map(b => document.getElementById(b.getAttribute('data-target')));
-    const header = document.querySelector('header');
-    const headerHeight = header ? header.offsetHeight : 0;
-
-    bookmarks.forEach(btn => {
-        btn.addEventListener('click', e => {
-            e.preventDefault();
-            const id = btn.getAttribute('data-target');
-            const el = document.getElementById(id);
-            if (el) {
-                const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
-                window.scrollTo({ top, behavior: 'smooth' });
-                bookmarks.forEach(b => b.classList.toggle('active', b.getAttribute('data-target') === id));
-                history.replaceState(null, '', `#${id}`);
-            }
-        });
+(() => {
+    const bookmarks = Array.from(document.querySelectorAll('#scroll-bookmarks .bookmark'));
+    const entries = bookmarks.flatMap(button => {
+        const section = document.getElementById(button.dataset.target);
+        return section ? [{ button, section }] : [];
     });
+    if (!entries.length) return;
 
-    const onScroll = () => {
-        let topSectionId = sections[0].id;
-        let minDistance = Infinity;
-        sections.forEach(sec => {
-            const rect = sec.getBoundingClientRect();
-            const distance = Math.abs(rect.top - headerHeight);
-            if (distance < minDistance) {
-                minDistance = distance;
-                topSectionId = sec.id;
+    function updateActive() {
+        const root = document.scrollingElement ?? document.documentElement;
+        const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+        const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+        const target = entries.find(({ section }) => location.hash === '#' + section.id);
+        const visible = ({ section }) => {
+            const { top, bottom } = section.getBoundingClientRect();
+            return top < window.innerHeight && bottom > headerBottom;
+        };
+
+        // Nearby sections at the bottom can share one scroll position. In that
+        // case, retain the explicit bookmark or navigation destination.
+        let active = atEnd ? entries.at(-1) : entries[0];
+        if (target && atEnd && visible(target)) {
+            active = target;
+        } else if (!atEnd) {
+            const offset = Math.max(headerBottom, 80);
+            for (const entry of entries) {
+                if (entry.section.getBoundingClientRect().top <= offset + 2) active = entry;
             }
-        });
-        bookmarks.forEach(b => b.classList.toggle('active', b.getAttribute('data-target') === topSectionId));
-        history.replaceState(null, '', `#${topSectionId}`);
-    };
-
-    window.addEventListener('scroll', onScroll);
-    onScroll();
-})();
-
-const sections = document.querySelectorAll("section");
-
-window.addEventListener("scroll", () => {
-    const scrollMiddle = window.scrollY + window.innerHeight / 2;
-    let currentSection = sections[0];
-
-    sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        const sectionTop = window.scrollY + rect.top;
-        const sectionBottom = sectionTop + rect.height;
-
-        if (scrollMiddle >= sectionTop && scrollMiddle < sectionBottom) {
-            currentSection = section;
         }
-    });
 
-    const color = currentSection.dataset.color;
-    document.body.style.backgroundColor = color;
-});
+        for (const entry of entries) {
+            entry.button.classList.toggle('active', entry === active);
+            if (entry === active) entry.button.setAttribute('aria-current', 'location');
+            else entry.button.removeAttribute('aria-current');
+        }
+    }
+
+    for (const { button, section } of entries) {
+        button.addEventListener('click', () => {
+            const hash = '#' + section.id;
+            if (location.hash === hash) section.scrollIntoView();
+            else location.hash = hash;
+            updateActive();
+        });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('hashchange', updateActive);
+    window.addEventListener('resize', updateActive);
+    window.addEventListener('load', updateActive);
+    updateActive();
+})();
